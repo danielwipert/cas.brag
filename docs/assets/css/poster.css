@@ -445,3 +445,42 @@ p + p { margin-top: .9em; }
   .runs tr { display: block; border-bottom: 2px solid var(--ink); padding: 8px 0; }
   .runs td { display: block; border: 0; padding: 4px 0; }
 }
+
+/* ── Colour pass: stage colours + full-bleed colour sections ───────
+   Stage key: Validate sky · Plan tangerine · Retrieve mint ·
+   Verify ink · Refute coral · Answer lagoon (hero + How it works). */
+.st-validate { background: var(--sky);       color: var(--sky-ink); }
+.st-plan     { background: var(--tangerine); color: var(--tan-ink); }
+.st-retrieve { background: var(--mint);      color: var(--mint-ink); }
+.st-verify   { background: var(--ink);       color: var(--paper); }
+.st-refute   { background: var(--coral);     color: #fff; }
+.st-answer   { background: var(--lagoon);    color: #fff; }
+.st-verify .st, .st-refute .st, .st-answer .st { color: inherit; }
+.stage-head[class*="st-"] h3 { color: inherit; }
+.stage:has(.st-validate) { border-color: var(--sky-ink); }
+.stage:has(.st-refute)   { border-color: var(--coral); }
+.stage:has(.st-answer)   { border-color: var(--lagoon); }
+.hero .field { background: #F7EBDD; }
+.hero .field .field-caption { color: var(--ink-2); opacity: 1; }
+.hero .field .q-card { background: var(--ink); color: var(--paper); }
+.hero .field .q-card small { color: #A9A49B; }
+
+/* Full-bleed colour sections */
+.sec--lagoon { background: var(--lagoon); color: #fff; border-top-color: var(--ink); position: relative; isolation: isolate; }
+.sec--lagoon::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); mix-blend-mode: multiply; opacity: .14; pointer-events: none; z-index: -1; }
+.sec--lagoon .title, .sec--lagoon h3, .sec--lagoon .pull { color: #fff; }
+.sec--lagoon .lede { color: #DCEFEB; }
+.sec--lagoon .quad .trio-item { background: var(--paper); color: var(--ink); padding: 18px 20px 22px; border-top-width: 10px; }
+.sec--lagoon .quad .trio-item h3 { color: var(--ink); }
+.quad .q-mint { border-color: var(--mint); } .quad .q-tan { border-color: var(--tangerine); }
+.quad .q-sky { border-color: var(--sky); }   .quad .q-coral { border-color: var(--coral); }
+.sec--warm { background: #F7EBDD; }
+.sec--warm .g-card { background: var(--paper); }
+.sec--mint { background: var(--mint); color: var(--mint-ink); }
+.sec--mint .title, .sec--mint .lede { color: var(--mint-ink); }
+.sec--mint .pcards a { background: var(--paper); }
+.sec--mint .pcards a:hover { background: var(--lagoon-tint); }
+.sys--rag .sys-head { background: var(--coral); color: #fff; }
+.story.tan { background: var(--tangerine); color: var(--tan-ink); }
+.story.tan p { color: var(--tan-ink); }
+.path.prose h3 { background: var(--sky); color: var(--sky-ink); }

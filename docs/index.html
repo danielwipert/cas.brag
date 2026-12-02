@@ -54,14 +54,14 @@
     <figure class="field grain" aria-labelledby="hero-cap">
       <p class="q-card"><small>Query D2</small>Did Netflix ever say it had no plans to add ads?</p>
       <ol class="bands">
-        <li class="band b-plain"><span>Validate</span><span class="st">IN SCOPE</span></li>
-        <li class="band b-plain"><span>Plan</span><span class="st">1 EVIDENCE SLOT</span></li>
-        <li class="band b-plain"><span>Retrieve</span><span class="st">8 FACTS</span></li>
-        <li class="band b-skeptic"><span>Verify</span><span class="st">COVERED</span></li>
-        <li class="band b-skeptic"><span>Refute</span><span class="st">REVERSAL FOUND</span></li>
-        <li class="band b-out"><span>Answer</span><span class="st">NORMAL + DISCLOSED</span></li>
+        <li class="band st-validate"><span>Validate</span><span class="st">IN SCOPE</span></li>
+        <li class="band st-plan"><span>Plan</span><span class="st">1 EVIDENCE SLOT</span></li>
+        <li class="band st-retrieve"><span>Retrieve</span><span class="st">8 FACTS</span></li>
+        <li class="band st-verify"><span>Verify</span><span class="st">COVERED</span></li>
+        <li class="band st-refute"><span>Refute</span><span class="st">REVERSAL FOUND</span></li>
+        <li class="band st-answer"><span>Answer</span><span class="st">NORMAL + DISCLOSED</span></li>
       </ol>
-      <figcaption class="field-caption" id="hero-cap">One real run. The dark bands are the two skeptics. The second one found Netflix's 2022 reversal and sent the system back to look again.</figcaption>
+      <figcaption class="field-caption" id="hero-cap">One real run, one colour per stage. Verify and Refute are the two skeptics; Refute found Netflix's 2022 reversal and sent the system back to look again.</figcaption>
     </figure>
   </div>
 </section>
@@ -105,17 +105,17 @@
 </section>
 
 <!-- Problem -->
-<section class="sec" id="problem">
+<section class="sec sec--lagoon" id="problem">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title wide">Why ordinary RAG gets this wrong</h2>
       <p class="lede">A textbook RAG system has two steps. It finds the passages most similar to your question, then asks a language model to write an answer from them. Whatever it finds, it trusts. That works for a product manual that never changes. It breaks when the documents change over time or disagree with each other.</p>
     </div>
     <div class="quad">
-      <div class="trio-item t-sun"><h3>Stale facts</h3><p>A number gets restated or a definition revised, and the old version stays in the corpus. Similarity can't tell which one is current.</p></div>
-      <div class="trio-item t-signal"><h3>Hidden contradictions</h3><p>Two passages disagree. RAG returns whichever scored higher, and the one that would flip the answer never surfaces.</p></div>
-      <div class="trio-item t-violet"><h3>Reversed positions</h3><p>A company said X, then later said not-X. The earlier statement is often the closer match, so the answer ignores the reversal.</p></div>
-      <div class="trio-item"><h3>Invented numbers</h3><p>A model reading a figure from prose can soften it or borrow one from a nearby line, then cite it as if it were exact.</p></div>
+      <div class="trio-item q-tan"><h3>Stale facts</h3><p>A number gets restated or a definition revised, and the old version stays in the corpus. Similarity can't tell which one is current.</p></div>
+      <div class="trio-item q-coral"><h3>Hidden contradictions</h3><p>Two passages disagree. RAG returns whichever scored higher, and the one that would flip the answer never surfaces.</p></div>
+      <div class="trio-item q-sky"><h3>Reversed positions</h3><p>A company said X, then later said not-X. The earlier statement is often the closer match, so the answer ignores the reversal.</p></div>
+      <div class="trio-item q-mint"><h3>Invented numbers</h3><p>A model reading a figure from prose can soften it or borrow one from a nearby line, then cite it as if it were exact.</p></div>
     </div>
     <p class="pull">BRAG's rule: never let the language model be the only thing between the question and the answer.</p>
   </div>
@@ -131,7 +131,7 @@
 
     <ol class="stages">
       <li class="stage" id="stage-validate">
-        <div class="stage-head b-plain" style="border-bottom:2px solid var(--ink)"><h3>Stage 1: Decide whether to answer at all</h3><span class="model">No AI, rule-based</span></div>
+        <div class="stage-head st-validate"><h3>Stage 1: Decide whether to answer at all</h3><span class="model">No AI, rule-based</span></div>
         <div class="stage-body two">
           <div><p class="plain">Before any search runs, BRAG checks that the question is in scope. Asked about Disney, it doesn't guess from Netflix data; it stops. Ordinary RAG always retrieves <em>something</em>, because a similarity search always has a top result.</p></div>
           <div><pre class="artifact"><span class="lbl">D6, an out-of-scope question</span><span class="k">query    </span> "What's Disney's streaming subscriber count?"
@@ -142,7 +142,7 @@
       </li>
 
       <li class="stage" id="stage-plan">
-        <div class="stage-head b-plain" style="border-bottom:2px solid var(--ink)"><h3>Stage 2: Break the question into pieces</h3><span class="model">Llama 3.3 70B</span></div>
+        <div class="stage-head st-plan"><h3>Stage 2: Break the question into pieces</h3><span class="model">Llama 3.3 70B</span></div>
         <div class="stage-body two">
           <div><p class="plain">The planner turns the question into evidence slots. Each slot says what kind of evidence it needs (a number, a strategic claim, a forward-looking statement) and which time period to search. Retrieval then targets those slots instead of raw similarity to the question.</p></div>
           <div><pre class="artifact"><span class="lbl">D2, the plan for "did Netflix ever say no ads?"</span><span class="k">slot_id            </span> S1
@@ -154,7 +154,7 @@
       </li>
 
       <li class="stage" id="stage-retrieve">
-        <div class="stage-head b-plain" style="border-bottom:2px solid var(--ink)"><h3>Stage 3: Find evidence two ways</h3><span class="model">BGE-small embeddings + BM25</span></div>
+        <div class="stage-head st-retrieve"><h3>Stage 3: Find evidence two ways</h3><span class="model">BGE-small embeddings + BM25</span></div>
         <div class="stage-body two">
           <div><p class="plain">BRAG searches by meaning and by exact keywords, then merges the two rankings. It filters to the right kind of fact before scoring.</p><p class="plain">Financial figures come from a separate store built from the SEC's structured XBRL data, so no model ever reads a number out of prose.</p></div>
           <div><pre class="artifact"><span class="lbl">D2, first retrieval pass for slot S1</span><span class="k">keywords   </span> "Netflix no ads plan", "no advertising strategy",
@@ -168,7 +168,7 @@
       </li>
 
       <li class="stage" id="stage-verify">
-        <div class="stage-head b-skeptic"><h3>Stage 4: Skeptic one checks the evidence</h3><span class="model">Qwen2.5 72B</span></div>
+        <div class="stage-head st-verify"><h3>Stage 4: Skeptic one checks the evidence</h3><span class="model">Qwen2.5 72B</span></div>
         <div class="stage-body two">
           <div><p class="plain">The verifier doesn't write anything. It grades the evidence against the slot: right company, right period, right metric, exact numbers? If something fails, BRAG searches again or downgrades the answer. Here it passed, and it flagged that the evidence disagrees with itself.</p></div>
           <div><pre class="artifact"><span class="lbl">D2, verifier verdict for slot S1</span><span class="k">coverage_score       </span> <span class="n">0.8</span>
@@ -180,7 +180,7 @@
       </li>
 
       <li class="stage" id="stage-refute">
-        <div class="stage-head b-skeptic"><h3>Stage 5: Skeptic two tries to prove the answer wrong</h3><span class="model">Mistral Large 2411</span></div>
+        <div class="stage-head st-refute"><h3>Stage 5: Skeptic two tries to prove the answer wrong</h3><span class="model">Mistral Large 2411</span></div>
         <div class="stage-body two">
           <div>
             <p class="plain">This is what makes BRAG different. The refutation agent reads the answer BRAG is about to give, picks its most attackable claim, writes a counter-hypothesis and searches for evidence. It has seven strategies, each matched to a way financial reporting misleads:</p>
@@ -209,7 +209,7 @@
       </li>
 
       <li class="stage" id="stage-generate">
-        <div class="stage-head b-out"><h3>Stage 6: Write the answer and disclose disagreements</h3><span class="model">DeepSeek-Chat + rule-based governor</span></div>
+        <div class="stage-head st-answer"><h3>Stage 6: Write the answer and disclose disagreements</h3><span class="model">DeepSeek-Chat + rule-based governor</span></div>
         <div class="stage-body two">
           <div><p class="plain">Only now does the generator write. Every claim names the document and the date it was made. A rule-based governor then checks the answer's format, citations and disclosures before anything goes out.</p></div>
           <div>
@@ -229,7 +229,7 @@ However, Netflix reversed this position in 2022. The Q2 2022 shareholder letter 
 </section>
 
 <!-- Gallery -->
-<section class="sec" id="gallery">
+<section class="sec sec--warm" id="gallery">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title wide">Six queries, end to end</h2>
@@ -249,7 +249,7 @@ However, Netflix reversed this position in 2022. The Q2 2022 shareholder letter 
       <a class="g-card" href="demo/D5.html"><div class="g-top o-clar"><span>D5 · Causal</span><span>CLARIFICATION</span></div><p class="g-q">Why did Netflix's free cash flow turn positive in 2022?</p><p class="g-meta">No verified evidence explained the cause, so it asked for a narrower question.</p><span class="g-open">Open trace</span></a>
       <a class="g-card" href="demo/D6.html"><div class="g-top o-halt"><span>D6 · Out of scope</span><span>HARD HALT</span></div><p class="g-q">What's Disney's streaming subscriber count?</p><p class="g-meta">Refused in under a second. The corpus is Netflix only.</p><span class="g-open">Open trace</span></a>
     </div>
-    <div class="story">
+    <div class="story tan">
       <h3>Why did D2 and D3 end differently?</h3>
       <div>
         <p>Both ask about Netflix and advertising, and both found the 2022 reversal. D2 asks a narrow question (did Netflix ever say this?). After one extra round of searching, the evidence covered it fully.</p>
@@ -287,7 +287,7 @@ However, Netflix reversed this position in 2022. The Q2 2022 shareholder letter 
 </section>
 
 <!-- Principles -->
-<section class="sec" id="principles">
+<section class="sec sec--mint" id="principles">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title wide">Six principles for builders</h2>
