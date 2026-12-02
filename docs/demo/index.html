@@ -1,23 +1,69 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>BRAG Phase 3 Demo</title>
-  <!-- BRAG editorial restyle -->
-  <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/trace.css">
-</head><body><div class="container demo-index">
-<a class="trace-back" href="../index.html">&larr; Back to landing</a>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six demo queries | BRAG</title>
+<meta name="description" content="Six real BRAG runs, end to end: retrieved evidence, verifier grades, counter-hypotheses, final answers and full timelines.">
+<link rel="canonical" href="https://brag.aioperationsmanagement.ai/demo/">
+<meta name="theme-color" content="#FFFEFB">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/poster.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="../" class="wordmark wide">Brag</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../#proof">Proof</a></li>
+      <li><a href="../#how">How it works</a></li>
+      <li><a href="./" aria-current="page">Six queries</a></li>
+      <li><a href="../p/">Principles</a></li>
+    </ul>
+  </div>
+</header>
 
-<h1>BRAG Phase 3 Demo</h1>
-<div class="sub">Six curated runs of the full Validate -> Plan -> Verify -> Refute -> Generate -> Govern pipeline. Click a row to open the per-query trace.</div>
-<div class="summary-line">Acceptance: <strong>23/23</strong> checks passed across 6 queries.</div>
-<div class="panel"><table>
-<thead><tr><th>ID</th><th>Query</th><th>Outcome</th><th>Refutation</th><th>Checks</th><th>Elapsed</th></tr></thead><tbody>
-<tr><td><a href="D1.html"><code>D1</code></a></td><td>What was Netflix&#x27;s revenue for Q2 2023?</td><td><span class="badge green">NORMAL</span> <span class="pill">none</span></td><td><span class="pill">answer_strengthened</span></td><td>4/4</td><td>84.58s</td></tr>
-<tr><td><a href="D2.html"><code>D2</code></a></td><td>Did Netflix ever say it had no plans to add ads?</td><td><span class="badge green">NORMAL</span> <span class="pill">none</span></td><td><span class="pill">refutation_to_loop</span></td><td>4/4</td><td>76.67s</td></tr>
-<tr><td><a href="D3.html"><code>D3</code></a></td><td>Has Netflix&#x27;s stance on advertising changed?</td><td><span class="badge amber">PARTIAL</span> <span class="pill">refutation_unresolved</span></td><td><span class="pill">refutation_to_loop</span></td><td>4/4</td><td>117.15s</td></tr>
-<tr><td><a href="D4.html"><code>D4</code></a></td><td>Has Netflix&#x27;s password sharing policy been consistent?</td><td><span class="badge amber">PARTIAL</span> <span class="pill">slot_exhaustion</span></td><td><span class="pill">bypassed</span></td><td>4/4</td><td>87.92s</td></tr>
-<tr><td><a href="D5.html"><code>D5</code></a></td><td>Why did Netflix&#x27;s free cash flow turn positive in 2022?</td><td><span class="badge blue">CLARIFICATION_REQUEST</span> <span class="pill">slot_exhaustion</span></td><td><span class="pill">bypassed</span></td><td>3/3</td><td>34.01s</td></tr>
-<tr><td><a href="D6.html"><code>D6</code></a></td><td>What&#x27;s Disney&#x27;s streaming subscriber count?</td><td><span class="badge red">HARD_HALT</span> <span class="pill">input_failure</span></td><td><span class="pill">bypassed</span></td><td>4/4</td><td>0.0s</td></tr>
-</tbody></table></div>
-</div></body></html>
+<main id="main">
+<section class="mini-hero">
+  <div class="wrap">
+    <h1>Six real runs, end to end.</h1>
+    <p class="lede">Each run went through the full pipeline: validate, plan, retrieve, verify, refute, then generate and govern. Open a trace to see the evidence, the verifier's grade, every counter-hypothesis and its verdict, the final answer, and a timeline. All six passed their acceptance checks: 23 of 23.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:clamp(64px,8vw,104px)">
+  <ul class="key" aria-label="Outcome colour key">
+    <li class="o-normal"><strong>Normal</strong>A full answer, fully covered by evidence.</li>
+    <li class="o-partial"><strong>Partial</strong>An answer with its gaps named.</li>
+    <li class="o-clar"><strong>Clarification</strong>Not enough evidence; asks you to narrow it.</li>
+    <li class="o-halt"><strong>Hard Halt</strong>Out of scope; refuses before searching.</li>
+  </ul>
+  <table class="runs">
+    <thead><tr><th scope="col">Run</th><th scope="col">Question</th><th scope="col">Outcome</th><th scope="col">What decided it</th><th scope="col">Skeptic result</th><th scope="col">Checks</th><th scope="col">Time</th></tr></thead>
+    <tbody>
+      <tr><td class="num">D1</td><td><a href="D1.html">What was Netflix's revenue for Q2 2023?</a></td><td><span class="outcome o-normal">NORMAL</span></td><td>Fully covered</td><td>Answer strengthened</td><td class="num">4/4</td><td class="num">84.6 s</td></tr>
+      <tr><td class="num">D2</td><td><a href="D2.html">Did Netflix ever say it had no plans to add ads?</a></td><td><span class="outcome o-normal">NORMAL</span></td><td>Fully covered after one extra round</td><td>Reversal found, searched again</td><td class="num">4/4</td><td class="num">76.7 s</td></tr>
+      <tr><td class="num">D3</td><td><a href="D3.html">Has Netflix's stance on advertising changed?</a></td><td><span class="outcome o-partial">PARTIAL</span></td><td>Skeptic's challenge not fully resolved</td><td>Reversal found, searched again</td><td class="num">4/4</td><td class="num">117.2 s</td></tr>
+      <tr><td class="num">D4</td><td><a href="D4.html">Has Netflix's password sharing policy been consistent?</a></td><td><span class="outcome o-partial">PARTIAL</span></td><td>Ran out of evidence for one slot</td><td>Skipped (nothing complete to test)</td><td class="num">4/4</td><td class="num">87.9 s</td></tr>
+      <tr><td class="num">D5</td><td><a href="D5.html">Why did Netflix's free cash flow turn positive in 2022?</a></td><td><span class="outcome o-clar">CLARIFICATION</span></td><td>No verified evidence for the cause</td><td>Skipped (no answer to test)</td><td class="num">3/3</td><td class="num">34.0 s</td></tr>
+      <tr><td class="num">D6</td><td><a href="D6.html">What's Disney's streaming subscriber count?</a></td><td><span class="outcome o-halt">HARD HALT</span></td><td>Out of scope: corpus is Netflix only</td><td>Skipped (refused first)</td><td class="num">4/4</td><td class="num">0.0 s</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="wide">Show your<br>work</div>
+    <ul class="foot-key" aria-label="Outcome colour key">
+      <li class="o-normal" title="Normal"></li><li class="o-partial" title="Partial"></li><li class="o-clar" title="Clarification"></li><li class="o-halt" title="Hard Halt"></li>
+    </ul>
+    <div class="foot-meta">Chorus AI Systems · Chicago<br><a href="../">Back to the BRAG case study</a></div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

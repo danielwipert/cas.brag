@@ -61,9 +61,9 @@ PRINCIPLES = [
     {
         "slug": "separate-channel",
         "number": "02",
-        "title": "Numbers come through a separate channel.",
+        "title": "Send numbers through a separate channel.",
         "lede": "The LLM never writes a number it didn&rsquo;t receive as a typed value.",
-        "og_title": "Numbers come through a separate channel &mdash; BRAG Principle 02",
+        "og_title": "Send numbers through a separate channel &mdash; BRAG Principle 02",
         "og_description": "Every time an LLM reads a number out of prose, you have to trust it didn't paraphrase or invent it. Here's how BRAG eliminates a whole category of hallucination.",
         "why_matters": """
             <p>Every time an LLM reads a number out of prose, you have to trust that it didn&rsquo;t
@@ -85,7 +85,7 @@ PRINCIPLES = [
             and exact display string. The LLM never reads numbers out of prose; it cites them by
             ID and the renderer displays them verbatim.</p>
         """,
-        "apply_intro": "The pattern generalises to any structured data your domain has.",
+        "apply_intro": "The pattern generalizes to any structured data your domain has.",
         "apply_steps": [
             "Have structured data? (Databases, APIs, CSVs.) Use it directly. Never paraphrase it through an LLM.",
             "Have unstructured data with numbers in it? Pre&#8209;extract those numbers with a deterministic parser (regex, OCR + validation, structured extraction) and store them as typed values with provenance.",
@@ -97,7 +97,7 @@ PRINCIPLES = [
         "slug": "refusal-step",
         "number": "03",
         "title": "Add a refusal step.",
-        "lede": "A clean &ldquo;I don&rsquo;t know&rdquo; is the highest&#8209;value behaviour an agent can have &mdash; and the hardest to ship.",
+        "lede": "A clean &ldquo;I don&rsquo;t know&rdquo; is the highest&#8209;value behavior an agent can have &mdash; and the hardest to ship.",
         "og_title": "Add a refusal step &mdash; BRAG Principle 03",
         "og_description": "A retrieval system always returns something. Here's why a refusal step is one of BRAG's six rules for trustworthy agentic AI.",
         "why_matters": """
@@ -110,7 +110,7 @@ PRINCIPLES = [
         "cost_scenario": """
             <p>Your support bot is asked about a competitor&rsquo;s product. It retrieves the 8 most
             similar passages from your own knowledge base (none of which are actually about the
-            competitor) and confidently summarises your own product&rsquo;s features as if they belong
+            competitor) and confidently summarizes your own product&rsquo;s features as if they belong
             to the competitor. The user is misled. You get a ticket later complaining that the
             &ldquo;competitor product&rdquo; didn&rsquo;t work as you described.</p>
         """,
@@ -164,24 +164,25 @@ PRINCIPLES = [
             <p>In the demo D2 query &ldquo;Did Netflix ever say it had no plans to add ads?&rdquo;, the
             Refutation Agent generated the hypothesis &ldquo;Netflix&rsquo;s Q4&nbsp;2022 shareholder letter
             announced an ad&#8209;supported tier, reversing its earlier no&#8209;ads position,&rdquo; searched
-            for evidence, found it, and triggered a re&#8209;retrieval loop. The final answer
+            for evidence, found it, and triggered a re&#8209;retrieval loop. (The agent misdated the
+            letter: the evidence it found was the Q2&nbsp;2022 letter and the Q3&nbsp;2022 earnings call.) The final answer
             includes both the original position <em>and</em> the reversal.</p>
         """,
         "apply_intro": "The pattern is robust. The cost is real.",
         "apply_steps": [
             "Pick a strong second LLM (different model family from your generator, if possible).",
             "Give it a sharp, single&#8209;purpose prompt: &ldquo;Read this answer and the supporting evidence. Find a reason to believe the answer is wrong.&rdquo;",
-            "Categorise the kinds of refutation it should try &mdash; the categories depend on your domain.",
+            "Categorize the kinds of refutation it should try &mdash; the categories depend on your domain.",
             "Loop back to retrieval when refutation succeeds.",
         ],
-        "apply_outro": "Cost: roughly 2&times; your per&#8209;query LLM spend. Worth it for any application where being wrong is expensive.",
+        "apply_outro": "The cost is real: at least one extra model call per answer, plus another retrieval loop whenever the skeptic finds something. It&rsquo;s worth paying wherever being wrong is expensive.",
     },
     {
         "slug": "logged-decisions",
         "number": "05",
-        "title": "Make every decision logged.",
+        "title": "Log every decision.",
         "lede": "When someone asks &ldquo;why did the system do that?&rdquo; you should be able to show them, step by step.",
-        "og_title": "Make every decision logged &mdash; BRAG Principle 05",
+        "og_title": "Log every decision &mdash; BRAG Principle 05",
         "og_description": "When something goes wrong with your AI, the worst position is 'we don't know why it said that.' Here's why an audit trail is non-negotiable.",
         "why_matters": """
             <p>When something goes wrong with your AI &mdash; and it will &mdash; the worst possible
@@ -228,7 +229,7 @@ PRINCIPLES = [
             how AI loses trust. The third is how AI keeps trust.</p>
         """,
         "cost_scenario": """
-            <p>Your AI is asked a complex question that requires synthesising two facts. It only
+            <p>Your AI is asked a complex question that requires synthesizing two facts. It only
             finds one of them. Rather than say &ldquo;I found A but not B, here&rsquo;s A only,&rdquo; it
             confidently answers based on A alone. The user assumes both A and B were considered.
             They make a decision based on incomplete information.</p>
@@ -255,110 +256,111 @@ PRINCIPLES = [
 ]
 
 
-def render_page(p, prev_p, next_p):
-    apply_steps_html = "\n          ".join(f"<li>{s}</li>" for s in p["apply_steps"])
-    apply_outro_html = (
-        f'\n        <p>{p["apply_outro"]}</p>'
-        if p.get("apply_outro")
-        else ""
-    )
+NAV = """
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="nav">
+          <div class="wrap nav-inner">
+            <a href="../" class="wordmark wide">Brag</a>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+            <ul class="nav-links" id="nav-links">
+              <li><a href="../#proof">Proof</a></li>
+              <li><a href="../#how">How it works</a></li>
+              <li><a href="../demo/">Six queries</a></li>
+              <li><a href="./"{current}>Principles</a></li>
+            </ul>
+          </div>
+        </header>"""
 
-    prev_link = (
-        f'<a href="{prev_p["slug"]}.html"><span class="label">&larr; Previous</span>'
-        f'<span class="title">{prev_p["number"]} &middot; {prev_p["title"].rstrip(".")}</span></a>'
-        if prev_p
-        else '<span class="placeholder"></span>'
-    )
-    next_link = (
-        f'<a href="{next_p["slug"]}.html" class="next"><span class="label">Next &rarr;</span>'
-        f'<span class="title">{next_p["number"]} &middot; {next_p["title"].rstrip(".")}</span></a>'
-        if next_p
-        else '<span class="placeholder"></span>'
-    )
+FOOT = """
+        <footer class="foot">
+          <div class="wrap foot-inner">
+            <div class="wide">Show your<br>work</div>
+            <ul class="foot-key" aria-label="Outcome colour key">
+              <li class="o-normal" title="Normal"></li><li class="o-partial" title="Partial"></li><li class="o-clar" title="Clarification"></li><li class="o-halt" title="Hard Halt"></li>
+            </ul>
+            <div class="foot-meta">Chorus AI Systems · Chicago<br><a href="../">Back to the BRAG case study</a></div>
+          </div>
+        </footer>
+        <script src="../assets/js/main.js"></script>"""
 
-    return dedent(f"""\
-        <!DOCTYPE html>
+HEAD = """<!DOCTYPE html>
         <html lang="en">
         <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#13110D">
-        <title>{p["og_title"].replace("&mdash;", "—")} &middot; BRAG</title>
-        <meta name="description" content="{p["og_description"]}">
-        <meta property="og:title" content="{p["og_title"]}">
-        <meta property="og:description" content="{p["og_description"]}">
+        <meta name="theme-color" content="#FFFEFB">
+        <title>{title}</title>
+        <meta name="description" content="{desc}">
+        <link rel="canonical" href="https://brag.aioperationsmanagement.ai/p/{path}">
+        <meta property="og:title" content="{og_title}">
+        <meta property="og:description" content="{desc}">
         <meta property="og:type" content="article">
-        <link rel="preload" href="../assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="../assets/fonts/jetbrains-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <meta property="og:image" content="https://brag.aioperationsmanagement.ai/assets/og-card.png">
         <link rel="stylesheet" href="../assets/css/tokens.css">
-        <link rel="stylesheet" href="../assets/css/mini.css">
+        <link rel="stylesheet" href="../assets/css/poster.css">
         </head>
-        <body>
+        <body>"""
 
-        <main class="mini">
 
-          <div class="mini-masthead">
-            <a class="mini-back" href="../"><span class="arrow">&larr;</span>BRAG</a>
-            <span class="mini-chrome">Principle {p["number"]} of 06</span>
-          </div>
+def render_page(p, prev_p, next_p):
+    apply_steps_html = "\n              ".join(f"<li>{s}</li>" for s in p["apply_steps"])
+    apply_outro_html = f'\n            <p style="margin-top:14px">{p["apply_outro"]}</p>' if p.get("apply_outro") else ""
 
-          <header class="mini-hero">
-            <span class="eyebrow">Principle {p["number"]}</span>
-            <div class="number">{p["number"]}</div>
+    def link(q, cls, label):
+        if not q:
+            return '<span></span>'
+        return (f'<a href="{q["slug"]}.html" class="{cls}"><small>{label}</small>'
+                f'<b>{q["number"]} · {q["title"].rstrip(".")}</b></a>')
+
+    head = HEAD.format(
+        title=f'{p["title"].rstrip(".")} | BRAG principle {p["number"]}',
+        desc=p["og_description"], path=f'{p["slug"]}.html', og_title=p["og_title"],
+    )
+    return dedent(f"""\
+        {head}
+        {NAV.format(current="")}
+
+        <main id="main">
+        <section class="mini-hero">
+          <div class="wrap">
+            <div class="pnum" aria-hidden="true">{p["number"]}</div>
+            <p class="muted" style="margin-top:14px">Principle {p["number"]} of 06 for trustworthy agentic AI</p>
             <h1>{p["title"]}</h1>
             <p class="lede">{p["lede"]}</p>
-          </header>
-
-          <section class="mini-section">
-            <h2>Why it matters</h2>
-            {p["why_matters"].strip()}
-          </section>
-
-          <section class="mini-section">
-            <h2>The cost of not doing it</h2>
-            <div class="mini-callout">
-              <span class="label">Scenario</span>
-              {p["cost_scenario"].strip()}
-            </div>
-          </section>
-
-          <section class="mini-section">
-            <h2>How BRAG does it</h2>
-            {p["how_brag"].strip()}
-          </section>
-
-          <section class="mini-section">
-            <h2>Apply it in your own system</h2>
-            <p>{p["apply_intro"]}</p>
-            <ol>
-              {apply_steps_html}
-            </ol>{apply_outro_html}
-          </section>
-
-          <nav class="mini-nav" aria-label="Other principles">
-            {prev_link}
-            {next_link}
-          </nav>
-
-          <section class="mini-cta">
-            <p>This is one of <strong>six principles</strong> abstracted from <strong>BRAG</strong>
-            &mdash; a retrieval&#8209;augmented generation system with two LLM skeptics gating every
-            confident answer. Tested on ten years of Netflix&rsquo;s public financial reporting.</p>
-            <div class="mini-cta-actions">
-              <a href="../#builders">See all six principles &rarr;</a>
-              <a href="../">Read the full showcase &rarr;</a>
-              <a href="../#proof">Watch the side&#8209;by&#8209;side proof &rarr;</a>
-            </div>
-          </section>
-
-          <div class="mini-footer">
-            <span>BRAG &middot; Boosted RAG</span>
-            <span>by Daniel Wipert</span>
           </div>
+        </section>
 
+        <div class="wrap">
+          <div class="mini-body">
+            <section>
+              <h2>Why it matters</h2>
+              {p["why_matters"].strip()}
+            </section>
+            <section>
+              <h2>The cost of skipping it</h2>
+              <div class="scene">
+                {p["cost_scenario"].strip()}
+              </div>
+            </section>
+            <section>
+              <h2>How BRAG does it</h2>
+              {p["how_brag"].strip()}
+            </section>
+            <section>
+              <h2>Apply it in your own system</h2>
+              <p>{p["apply_intro"]}</p>
+              <ol>
+              {apply_steps_html}
+              </ol>{apply_outro_html}
+            </section>
+          </div>
+          <nav class="pnav" aria-label="Other principles">
+            {link(prev_p, "prev", "Previous")}
+            {link(next_p, "next", "Next")}
+          </nav>
+        </div>
         </main>
-
+        {FOOT}
         </body>
         </html>
     """)
@@ -367,64 +369,35 @@ def render_page(p, prev_p, next_p):
 def render_index():
     rows = []
     for p in PRINCIPLES:
-        gloss = p["lede"]
         rows.append(
-            f'<li><span class="num">{p["number"]}</span>'
-            f'<div><a href="{p["slug"]}.html">{p["title"].rstrip(".")}</a>'
-            f'<span class="gloss">{gloss}</span></div></li>'
+            f'<li><a href="{p["slug"]}.html"><span class="pn">{p["number"]}</span>'
+            f'<strong>{p["title"].rstrip(".")}</strong><span class="gl">{p["lede"]}</span>'
+            f'<span class="go">Read principle {p["number"]}</span></a></li>'
         )
     rows_html = "\n            ".join(rows)
+    head = HEAD.format(
+        title="Six principles for trustworthy agentic AI | BRAG",
+        desc="Six design rules abstracted from BRAG, for builders shipping agentic AI in production. None of them require BRAG.",
+        path="", og_title="Six principles for trustworthy agentic AI",
+    )
     return dedent(f"""\
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#13110D">
-        <title>Six principles for trustworthy agentic AI &middot; BRAG</title>
-        <meta name="description" content="Six design principles abstracted from BRAG — for builders shipping agentic AI in production.">
-        <meta property="og:title" content="Six principles for trustworthy agentic AI">
-        <meta property="og:description" content="Design rules abstracted from BRAG for builders shipping agentic AI. Take what's useful — none of this requires BRAG.">
-        <meta property="og:type" content="article">
-        <link rel="preload" href="../assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="../assets/fonts/jetbrains-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="../assets/css/tokens.css">
-        <link rel="stylesheet" href="../assets/css/mini.css">
-        </head>
-        <body>
+        {head}
+        {NAV.format(current=' aria-current="page"')}
 
-        <main class="mini">
-
-          <div class="mini-masthead">
-            <a class="mini-back" href="../"><span class="arrow">&larr;</span>BRAG</a>
-            <span class="mini-chrome">Principles &middot; index</span>
-          </div>
-
-          <header class="mini-hero">
-            <span class="eyebrow">For builders</span>
+        <main id="main">
+        <section class="mini-hero">
+          <div class="wrap">
             <h1>Six principles for trustworthy agentic AI.</h1>
-            <p class="lede">Design rules abstracted from BRAG, the retrieval&#8209;augmented generation system with two LLM skeptics gating every answer. Take what&rsquo;s useful &mdash; none of this requires BRAG.</p>
-          </header>
-
-          <ol class="mini-index">
+            <p class="lede">Design rules abstracted from BRAG, a retrieval-augmented generation system with two AI skeptics checking every confident answer. Take what's useful; none of this requires BRAG.</p>
+          </div>
+        </section>
+        <section class="wrap" style="padding-bottom:clamp(64px,8vw,104px)">
+          <ol class="pcards">
             {rows_html}
           </ol>
-
-          <section class="mini-cta">
-            <div class="mini-cta-actions">
-              <a href="../">Read the full BRAG showcase &rarr;</a>
-              <a href="../#proof">Watch the side&#8209;by&#8209;side proof &rarr;</a>
-            </div>
-          </section>
-
-          <div class="mini-footer">
-            <span>BRAG &middot; Boosted RAG</span>
-            <span>by Daniel Wipert</span>
-          </div>
-
+        </section>
         </main>
-
+        {FOOT}
         </body>
         </html>
     """)

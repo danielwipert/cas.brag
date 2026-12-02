@@ -3,55 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#13110D">
-<title>Six principles for trustworthy agentic AI &middot; BRAG</title>
-<meta name="description" content="Six design principles abstracted from BRAG — for builders shipping agentic AI in production.">
+<meta name="theme-color" content="#FFFEFB">
+<title>Six principles for trustworthy agentic AI | BRAG</title>
+<meta name="description" content="Six design rules abstracted from BRAG, for builders shipping agentic AI in production. None of them require BRAG.">
+<link rel="canonical" href="https://brag.aioperationsmanagement.ai/p/">
 <meta property="og:title" content="Six principles for trustworthy agentic AI">
-<meta property="og:description" content="Design rules abstracted from BRAG for builders shipping agentic AI. Take what's useful — none of this requires BRAG.">
+<meta property="og:description" content="Six design rules abstracted from BRAG, for builders shipping agentic AI in production. None of them require BRAG.">
 <meta property="og:type" content="article">
-<link rel="preload" href="../assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/jetbrains-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://brag.aioperationsmanagement.ai/assets/og-card.png">
 <link rel="stylesheet" href="../assets/css/tokens.css">
-<link rel="stylesheet" href="../assets/css/mini.css">
+<link rel="stylesheet" href="../assets/css/poster.css">
 </head>
 <body>
 
-<main class="mini">
-
-  <div class="mini-masthead">
-    <a class="mini-back" href="../"><span class="arrow">&larr;</span>BRAG</a>
-    <span class="mini-chrome">Principles &middot; index</span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="../" class="wordmark wide">Brag</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../#proof">Proof</a></li>
+      <li><a href="../#how">How it works</a></li>
+      <li><a href="../demo/">Six queries</a></li>
+      <li><a href="./" aria-current="page">Principles</a></li>
+    </ul>
   </div>
+</header>
 
-  <header class="mini-hero">
-    <span class="eyebrow">For builders</span>
+<main id="main">
+<section class="mini-hero">
+  <div class="wrap">
     <h1>Six principles for trustworthy agentic AI.</h1>
-    <p class="lede">Design rules abstracted from BRAG, the retrieval&#8209;augmented generation system with two LLM skeptics gating every answer. Take what&rsquo;s useful &mdash; none of this requires BRAG.</p>
-  </header>
-
-  <ol class="mini-index">
-    <li><span class="num">01</span><div><a href="typed-evidence.html">Type your evidence</a><span class="gloss">Embeddings give you &ldquo;similar.&rdquo; Type tags give you &ldquo;relevant.&rdquo;</span></div></li>
-    <li><span class="num">02</span><div><a href="separate-channel.html">Numbers come through a separate channel</a><span class="gloss">The LLM never writes a number it didn&rsquo;t receive as a typed value.</span></div></li>
-    <li><span class="num">03</span><div><a href="refusal-step.html">Add a refusal step</a><span class="gloss">A clean &ldquo;I don&rsquo;t know&rdquo; is the highest&#8209;value behaviour an agent can have &mdash; and the hardest to ship.</span></div></li>
-    <li><span class="num">04</span><div><a href="run-a-skeptic.html">Run a skeptic against your own answer</a><span class="gloss">A second LLM tasked with refuting your first one catches what no eval set can.</span></div></li>
-    <li><span class="num">05</span><div><a href="logged-decisions.html">Make every decision logged</a><span class="gloss">When someone asks &ldquo;why did the system do that?&rdquo; you should be able to show them, step by step.</span></div></li>
-    <li><span class="num">06</span><div><a href="degrade-visibly.html">Degrade visibly</a><span class="gloss">The worst failure mode is a confident wrong answer; the second worst is a system that fails silently.</span></div></li>
-  </ol>
-
-  <section class="mini-cta">
-    <div class="mini-cta-actions">
-      <a href="../">Read the full BRAG showcase &rarr;</a>
-      <a href="../#proof">Watch the side&#8209;by&#8209;side proof &rarr;</a>
-    </div>
-  </section>
-
-  <div class="mini-footer">
-    <span>BRAG &middot; Boosted RAG</span>
-    <span>by Daniel Wipert</span>
+    <p class="lede">Design rules abstracted from BRAG, a retrieval-augmented generation system with two AI skeptics checking every confident answer. Take what's useful; none of this requires BRAG.</p>
   </div>
-
+</section>
+<section class="wrap" style="padding-bottom:clamp(64px,8vw,104px)">
+  <ol class="pcards">
+    <li><a href="typed-evidence.html"><span class="pn">01</span><strong>Type your evidence</strong><span class="gl">Embeddings give you &ldquo;similar.&rdquo; Type tags give you &ldquo;relevant.&rdquo;</span><span class="go">Read principle 01</span></a></li>
+    <li><a href="separate-channel.html"><span class="pn">02</span><strong>Send numbers through a separate channel</strong><span class="gl">The LLM never writes a number it didn&rsquo;t receive as a typed value.</span><span class="go">Read principle 02</span></a></li>
+    <li><a href="refusal-step.html"><span class="pn">03</span><strong>Add a refusal step</strong><span class="gl">A clean &ldquo;I don&rsquo;t know&rdquo; is the highest&#8209;value behavior an agent can have &mdash; and the hardest to ship.</span><span class="go">Read principle 03</span></a></li>
+    <li><a href="run-a-skeptic.html"><span class="pn">04</span><strong>Run a skeptic against your own answer</strong><span class="gl">A second LLM tasked with refuting your first one catches what no eval set can.</span><span class="go">Read principle 04</span></a></li>
+    <li><a href="logged-decisions.html"><span class="pn">05</span><strong>Log every decision</strong><span class="gl">When someone asks &ldquo;why did the system do that?&rdquo; you should be able to show them, step by step.</span><span class="go">Read principle 05</span></a></li>
+    <li><a href="degrade-visibly.html"><span class="pn">06</span><strong>Degrade visibly</strong><span class="gl">The worst failure mode is a confident wrong answer; the second worst is a system that fails silently.</span><span class="go">Read principle 06</span></a></li>
+  </ol>
+</section>
 </main>
 
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="wide">Show your<br>work</div>
+    <ul class="foot-key" aria-label="Outcome colour key">
+      <li class="o-normal" title="Normal"></li><li class="o-partial" title="Partial"></li><li class="o-clar" title="Clarification"></li><li class="o-halt" title="Hard Halt"></li>
+    </ul>
+    <div class="foot-meta">Chorus AI Systems · Chicago<br><a href="../">Back to the BRAG case study</a></div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>

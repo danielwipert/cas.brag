@@ -327,7 +327,7 @@ def _build_index(
     parts: list[str] = []
     parts.append("<!DOCTYPE html>")
     parts.append('<html lang="en"><head><meta charset="utf-8">')
-    parts.append("<title>BRAG Phase 3 Demo</title>")
+    parts.append("<title>Six demo queries | BRAG</title>")
     parts.append("<style>")
     parts.append("""
     :root {
@@ -366,7 +366,7 @@ def _build_index(
            border-radius: 3px; }
     """)
     parts.append("</style></head><body><div class=\"container\">")
-    parts.append("<h1>BRAG Phase 3 Demo</h1>")
+    parts.append("<h1>Six demo queries</h1>")
     parts.append(
         '<div class="sub">Six curated runs of the full Validate -> Plan -> '
         "Verify -> Refute -> Generate -> Govern pipeline. Click a row to "

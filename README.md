@@ -10,7 +10,7 @@ The corpus is structured to make this behavior legible. Forward guidance vs. rea
 
 ## Showcase site
 
-The full case study — Normal RAG vs BRAG, an editorial walk through each pipeline stage, a side-by-side interactive comparison on a real query, and the six trace gallery — lives at [`docs/index.html`](docs/index.html). Once GitHub Pages is enabled for this repo (`Settings → Pages → Source: main / docs`), it's served at `https://danielwipert.github.io/cas.brag/`.
+The full case study — Normal RAG vs BRAG on a real query, a walk through each pipeline stage, the six-trace gallery and six principles for builders — lives at [`docs/index.html`](docs/index.html). It's served at [brag.aioperationsmanagement.ai](https://brag.aioperationsmanagement.ai/) via GitHub Pages (`main / docs`).
 
 To preview locally:
 
@@ -36,7 +36,7 @@ Open the per-query trace HTML to see retrieved evidence, Verifier output, Refuta
 
 The [`docs/demo/index.html`](docs/demo/index.html) page links to all six.
 
-> GitHub renders `.html` as source. To view the demos rendered, either use the hosted showcase site above, clone the repo and open the files locally, or paste a file URL into [htmlpreview.github.io](https://htmlpreview.github.io/).
+> GitHub renders `.html` as source. To view the demos rendered, use the hosted site ([brag.aioperationsmanagement.ai/demo/](https://brag.aioperationsmanagement.ai/demo/)) or open the files locally.
 
 ---
 
