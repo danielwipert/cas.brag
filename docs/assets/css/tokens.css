@@ -1,103 +1,78 @@
-/* ============================================================
-   BRAG — design tokens
-   Shared between the landing page and the D1–D6 trace pages.
-   See planning/design/design_brief.md for the full system.
-   ============================================================ */
+/* BRAG — design tokens (poster system, shared with the CASDAM site)
+   Linked by every page: landing, demo index, D1–D6 traces, principles.
+   Outcome colours are a key, used the same way everywhere:
+     mint = Normal · tangerine = Partial · sky = Clarification · coral = Hard Halt */
 
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url('../fonts/playfair-display-var-latin.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('../fonts/inter-var-latin.woff2') format('woff2-variations');
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url('../fonts/jetbrains-mono-var-latin.woff2') format('woff2-variations');
-}
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  /* --- color (dark editorial, warm undertone) -------------- */
-  --ink:           #EBE7DD;  /* warm cream — primary text */
-  --ink-soft:      #B8B3A6;  /* secondary text */
-  --ink-mute:      #7A766B;  /* tertiary, captions, UI */
-  --paper:         #13110D;  /* very dark warm — page bg */
-  --paper-raised:  #1C1A15;  /* raised — cards, panels, artifacts */
-  --rule:          #2D2A23;  /* subtle hairline */
-  --rule-strong:   #4D483D;  /* visible hairline */
-  --signal:        #FF4E5A;  /* coral-red — single accent */
-  --verify:        #3DD68C;  /* verifier-pass, normal outcomes */
-  --warn:          #F0A847;  /* partial / degraded */
-  --halt:          #B85F5F;  /* hard halt */
+  --paper:     #FFFEFB;
+  --paper-2:   #F1EFEA;
+  --ink:       #1F1D1B;
+  --ink-2:     #4A4743;
+  --ink-3:     #6E6A64;
+  --hair:      #DEDAD2;
+  --rule:      #1F1D1B;
 
-  /* --- type families -------------------------------------- */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-ui:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --lagoon:    #0F6B6B;   /* field colour + links */
+  --lagoon-dk: #0A5252;
+  --lagoon-tint: #E7F1EF;
 
-  /* --- fluid type scale (desktop ratio 1.333) -------------- */
-  --fs-eyebrow:  clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
-  --fs-caption:  clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
-  --fs-body:     clamp(1rem,      0.94rem + 0.25vw, 1.1875rem);
-  --fs-lead:     clamp(1.125rem,  1.0rem + 0.5vw,   1.375rem);
-  --fs-h6:       clamp(0.95rem,   0.90rem + 0.20vw, 1.05rem);
-  --fs-h5:       clamp(1.0625rem, 1.0rem + 0.3vw,   1.25rem);
-  --fs-h4:       clamp(1.25rem,   1.10rem + 0.65vw, 1.625rem);
-  --fs-h3:       clamp(1.5rem,    1.25rem + 1.0vw,  2rem);
-  --fs-h2:       clamp(1.75rem,   1.40rem + 1.4vw,  2.5rem);
-  --fs-h1:       clamp(2rem,      1.45rem + 2.2vw,  3.25rem);
-  --fs-hero:     clamp(2.5rem,    1.75rem + 3.0vw,  4.5rem);
+  --mint:      #8FD6C2;  --mint-ink: #0B3D35;    /* Normal */
+  --tangerine: #F4A23A;  --tan-ink:  #3D2600;    /* Partial */
+  --sky:       #9CC3EC;  --sky-ink:  #0E2F52;    /* Clarification */
+  --coral:     #C8452D;  --coral-ink:#FFFFFF;    /* Hard Halt */
 
-  /* --- spacing (8px baseline) ----------------------------- */
-  --space-1:  8px;
-  --space-2:  16px;
-  --space-3:  24px;
-  --space-4:  32px;
-  --space-5:  48px;
-  --space-6:  64px;
-  --space-7:  96px;
-  --space-8:  128px;
-  --space-9:  192px;
+  /* semantic text colours (pass 4.5:1 on paper) */
+  --green:     #17785F;
+  --amber:     #8F5E00;
+  --red:       #B63D27;
+  --text-dim:  #6E6A64;
 
-  --space-section: clamp(64px, 8vw, 128px);
-  --space-section-tight: clamp(48px, 6vw, 96px);
+  --wide:  'Archivo', 'Arial Black', sans-serif;
+  --sans:  'Instrument Sans', -apple-system, 'Segoe UI', sans-serif;
+  --mono:  'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
 
-  /* --- grid ----------------------------------------------- */
-  --grid-max:     1440px;
-  --grid-gap:     24px;
-  --grid-margin:  clamp(20px, 5vw, 88px);
+  --frame:  clamp(14px, 2.4vw, 28px);
+  --max:    1180px;
+  --gutter: clamp(20px, 4vw, 48px);
 
-  /* --- motion --------------------------------------------- */
-  --ease-out:     cubic-bezier(0.22, 0.61, 0.36, 1);
-  --dur-fast:     150ms;
-  --dur:          220ms;
-  --dur-slow:     360ms;
-
-  /* --- layout helpers ------------------------------------- */
-  --measure:      62ch;
-  --measure-wide: 78ch;
-  --hairline:     1px solid var(--rule);
-  --hairline-strong: 1px solid var(--rule-strong);
-  --hairline-ink: 1px solid var(--ink);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--lagoon); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--lagoon-dk); }
+:focus-visible { outline: 3px solid var(--lagoon); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+.wide {
+  font-family: var(--wide);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+h1, h2, h3, h4 { font-family: var(--wide); font-stretch: 100%; color: var(--ink); }
+code, .mono, .fid { font-family: var(--mono); font-size: .84em; }
+.fid { background: var(--paper-2); padding: .08em .38em; border-radius: 3px; white-space: nowrap; }
+
+@media (max-width: 760px) { body { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --dur-fast: 0ms;
-    --dur:      0ms;
-    --dur-slow: 0ms;
-  }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
 }

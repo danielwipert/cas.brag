@@ -28,11 +28,12 @@ H1_BRAG_RE = re.compile(r"<h1[^>]*>\s*BRAG Execution Trace\s*</h1>", re.IGNORECA
 
 NEW_HEAD_LINKS = (
     f"  {MARKER}\n"
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
     '  <link rel="stylesheet" href="../assets/css/tokens.css">\n'
     '  <link rel="stylesheet" href="../assets/css/trace.css">\n'
 )
 
-BACK_LINK = '<a class="trace-back" href="../index.html">&larr; Back to landing</a>\n\n'
+BACK_LINK = '<a class="trace-back" href="../index.html">&larr; Brag</a>\n\n'
 
 
 def restyle_trace(html: str, *, is_index: bool) -> str:
